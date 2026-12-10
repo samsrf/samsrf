@@ -48,6 +48,7 @@ function OutFile = samsrf_fit_prf(Model, SrfFile, Roi)
 %              Removed option to seed fine-fit with a saved map file! (DSS) 
 %              For consistency, vertex-wise HRFs are now saved for -all- vertices in Model.Hrf (DSS)
 % 29/08/2026 - Now removes Srf.Raw_Data if it exists in the input data file (DSS)
+% 07/12/2026 - Fixed bug when HRF file is provided with full path (DSS)
 %
 
 %% Load Model as JSON?
@@ -262,12 +263,16 @@ elseif isscalar(Model.Hrf) && Model.Hrf == 1
     samsrf_disp(' No HRF used!');
 else
     if ischar(Model.Hrf)
-        if strcmpi(Model.Hrf(1:4), 'hrf_')
+        [~,HrfFile] = fileparts(Model.Hrf);
+        if strcmpi(HrfFile(1:4), 'hrf_')
             % Load old school subject-specific HRF fit
             samsrf_disp([' Old School Subject-specific HRF: ' Model.Hrf]);
             load(Model.Hrf);
             % HRF based on loaded parameters but TR defined here
             Model.Hrf = samsrf_doublegamma(Model.TR, [fP(1:2) 1 1 fP(3) 0 32])' * fP(4);
+            if size(Model.Hrf,2) > 1
+                Model.Hrf = Model.Hrf';
+            end
         else
             % Use vertex-wise HRF fits
             samsrf_disp([' Using vertex-wise HRF fits from: ' Model.Hrf]);

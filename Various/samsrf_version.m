@@ -12,5 +12,5 @@
 % be used now. Fingers crossed that MapSrf will instead become a reality...
 %
 
-v = 10.4; % SamSrf version number (3rd digit is minor change)
-d = '22-10-2026'; % Release date 
+v = 10.5; % SamSrf version number (3rd digit is minor change)
+d = '10-12-2026'; % Release date 

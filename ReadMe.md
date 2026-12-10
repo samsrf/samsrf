@@ -1,11 +1,12 @@
 # SamSrf X - Read Me
 
-This major release includes a standalone application for integrating into 
-NeuroDesk & eventually browser-based analysis platforms. It includes the 
-most recent updates which involved a better & faster algorithm for fitting 
-population receptive fields, support for microtime resolution (i.e. smoothly 
-moving stimuli), fitting the HRF as part of a pRF model & modelling 
-event-related modulations of pRF parameters.  
+**This is the last release of the Matlab version. All future SamSrf development will be 
+released via NeuroDesk Webapps at**: https://webapps.neurodesk.org/samsrf/
+
+This release  includes the most recent updates which involved a better & faster algorithm 
+for fitting population receptive fields, support for microtime resolution (i.e. smoothly 
+moving stimuli), fitting the HRF as part of a pRF model & modelling event-related 
+modulations of pRF parameters.  
 
 All these are fundamental changes from previous SamSrf versions & some 
 functions may therefore not be compatible with much earlier versions. 
@@ -72,6 +73,13 @@ This is not relevant for the SamSrf GUI because most data will simply be kept in
 GII or NII format & only few MAT files are saved containing anatomical data.  
 
 ## LATEST UPDATES 
+
+### Version 10.5 (10-12-2026) - FINAL MATLAB RELEASE!
+**SamSrf is now migrating to NeuroDesk Webapps**
+- *There will be no further major releases of the Matlab version!* (DSS)
+- Fixed bug when HRF file is provided with full path (DSS)  
+- Added FreeSurfer surface writing functions to make bilateral meshes & GIIs (DSS)  
+- Created function to converting WebApp outputs back to Matlab Srf (EA & DSS)  
 
 ### Version 10.4 (22-10-2026) - FastDelineationTool Official Release!
 - Replaced samsrf_pred_rois with *FastDelineationTool*! (DSS)  

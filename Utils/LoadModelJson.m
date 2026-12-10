@@ -17,10 +17,16 @@ function Model = LoadModelJson(Filename)
 % 08/09/2024 - Written (DSS)
 % 11/09/2024 - Added note about backwards compatibility (DSS)
 % 07/10/2025 - Fixed issue with not reading pRF function correctly (DSS)
+% 09/12/2026 - Fixed bug when Hrf is set to "Inf" (DSS)
 %
 
 % Read as a file
 Model = readstruct([Filename '.json']);
+
+% In case concurrent HRF fit is used
+if isfield(Model, 'Hrf') && strcmpi(Model.Hrf, 'Inf')
+    Model.Hrf = Inf;
+end
 
 % Convert function back from char array
 if isfield(Model, 'Prf_Function') && isstring(Model.Prf_Function)

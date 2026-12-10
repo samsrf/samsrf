@@ -19,6 +19,8 @@ function [S, X, Y] = samsrf_fitvsobs(Srf, Model, v)
 % 28/09/2025 - Fixed critical bug with renamed amplitude ratio! (DSS)
 % 26/08/2026 - Can now use vertex-wise HRF vectors if same matrix width as Srf.Data (DSS)
 % 27/08/2026 - Now also plots the HRF used in pRF models (DSS)
+% 10/12/2026 - Added option for providing 0 or NaN in Model.Hrf (DSS)
+%              Fixed bug with underdefined Model structures (DSS)
 %
 
 % Expand Srf if necessary
@@ -49,6 +51,9 @@ elseif isfield(Srf, 'X')
         Model.Downsample_Predictions = 1; % In case downsampling undefined
     end
     % Convolve prediction with HRF?
+    if ~isfield(Model, 'Coarse_Fit_Only')
+        Model.Coarse_Fit_Only = false;
+    end
     if isfield(Model, 'Hrf') && ~Model.Coarse_Fit_Only % Only needed for fine-fits
         if isinf(Model.Hrf)
             % Using estimated HRF parameters
@@ -58,6 +63,12 @@ elseif isfield(Srf, 'X')
                          find(strcmpi(Srf.Values, 'UDisp')) ... 
                          find(strcmpi(Srf.Values, 'AmpRat') | strcmpi(Srf.Values, 'R/U'))];
             Model.Hrf = samsrf_doublegamma(Model.TR, Srf.Data(HrfParams,v)); % Replace with actual HRF
+        elseif isscalar(Model.Hrf) && Model.Hrf == 0
+            % SPM12 canonical HRF
+            Model.Hrf = samsrf_doublegamma(Model.TR);
+        elseif isscalar(Model.Hrf) && isnan(Model.Hrf)
+            % SamSrf original de Haas canonical HRF 
+            Model.Hrf = samsrf_hrf(Model.TR);
         else
             % Predefined HRFs 
             if size(Model.Hrf,2) > 1
